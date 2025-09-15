@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "557437221543",
+    "project_id": "dailygreen-15a2c",
+    "storage_bucket": "dailygreen-15a2c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:557437221543:android:9d56345a86232a2d8cb982",
+        "android_client_info": {
+          "package_name": "com.example.group12_tungtungtungsahur"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBQhWxtoZTH-SXqO9mWwOVrjpjlgX652zc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

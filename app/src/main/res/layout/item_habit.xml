@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    style="@style/ModernCard"
+    android:layout_marginBottom="8dp"
+    app:cardBackgroundColor="@color/background_card"
+    app:strokeWidth="1dp"
+    app:strokeColor="@color/primary_green_light">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!-- Habit Icon -->
+        <TextView
+            android:id="@+id/tvHabitIcon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:text="🌱"
+            android:textSize="24sp"
+            android:gravity="center"
+            android:background="@drawable/circle_background"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Habit Name -->
+        <TextView
+            android:id="@+id/tvHabitName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Habit Name"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            app:layout_constraintStart_toEndOf="@id/tvHabitIcon"
+            app:layout_constraintEnd_toStartOf="@id/cbHabitCompleted"
+            app:layout_constraintTop_toTopOf="@id/tvHabitIcon" />
+
+        <!-- Streak Info -->
+        <LinearLayout
+            android:id="@+id/streakLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp"
+            app:layout_constraintStart_toEndOf="@id/tvHabitIcon"
+            app:layout_constraintTop_toBottomOf="@id/tvHabitName">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔥"
+                android:textSize="14sp"
+                android:layout_marginEnd="4dp" />
+
+            <TextView
+                android:id="@+id/tvHabitStreak"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 days"
+                android:textSize="14sp"
+                android:textColor="@color/accent_orange"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Completion Checkbox -->
+        <CheckBox
+            android:id="@+id/cbHabitCompleted"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:buttonTint="@color/primary_green"
+            app:layout_constraintEnd_toStartOf="@id/btnDeleteHabit"
+            app:layout_constraintTop_toTopOf="@id/tvHabitIcon"
+            app:layout_constraintBottom_toBottomOf="@id/tvHabitIcon" />
+
+        <!-- Delete Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDeleteHabit"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:text="🗑"
+            android:textSize="16sp"
+            android:insetLeft="0dp"
+            android:insetTop="0dp"
+            android:insetRight="0dp"
+            android:insetBottom="0dp"
+            app:backgroundTint="@color/error_red"
+            app:iconTint="@color/text_white"
+            app:cornerRadius="20dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/tvHabitIcon"
+            app:layout_constraintBottom_toBottomOf="@id/tvHabitIcon" />
+
+        <!-- Progress Bar -->
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="0dp"
+            android:layout_height="6dp"
+            android:layout_marginTop="12dp"
+            android:max="100"
+            android:progress="0"
+            android:progressTint="@color/primary_green"
+            android:progressBackgroundTint="@color/text_hint"
+            app:layout_constraintStart_toStartOf="@id/tvHabitIcon"
+            app:layout_constraintEnd_toEndOf="@id/btnDeleteHabit"
+            app:layout_constraintTop_toBottomOf="@id/streakLayout" />
+
+        <!-- Progress Text -->
+        <TextView
+            android:id="@+id/tvProgressText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0% Complete"
+            android:textSize="12sp"
+            android:textColor="@color/text_hint"
+            android:layout_marginTop="4dp"
+            app:layout_constraintStart_toStartOf="@id/tvHabitIcon"
+            app:layout_constraintTop_toBottomOf="@id/progressBar" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

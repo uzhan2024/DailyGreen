@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Android 13+ notifications (keep tools:targetApi to silence lint for older devices) -->
+    <uses-permission
+        android:name="android.permission.POST_NOTIFICATIONS"
+        tools:targetApi="33" />
+
+    <!-- Needed for Retrofit/OpenWeather -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- ✅ Needed for fused location (weather by lat/lon).
+         You can keep only FINE if you want precise location. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Optional: if you plan to request coarse location instead of fine -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Group12Tungtungtungsahur">
+
+        <!-- Auth / account screens (internal only => exported=false) -->
+        <activity
+            android:name=".ForgetPasswordActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ResetPasswordActivity"
+            android:exported="false" />
+        <activity
+            android:name=".RegisterActivity"
+            android:exported="false" />
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false" />
+
+        <!-- ✅ Splash is the launcher. exported=true required because of MAIN/LAUNCHER filter -->
+        <activity
+            android:name=".ui.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Group12Tungtungtungsahur">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Main activity (internal entry point) -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
+
+        <!-- Challenge / Badge / Habit / Tips screens.
+             If you don't need to open these from other apps, set exported=false for safety. -->
+        <activity
+            android:name=".ui.challenge.ChallengesListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.challenge.ChallengeDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.badge.BadgeWallActivity"
+            android:exported="false" />
+        <activity
+            android:name=".habit.HabitsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".tips.DailyTipActivity"
+            android:exported="false" />
+
+        <!-- Community (internal only) -->
+        <activity
+            android:name=".community.FeedActivity"
+            android:exported="false" />
+        <activity
+            android:name=".community.NewPostActivity"
+            android:exported="false" />
+        <activity
+            android:name=".community.PostDetailActivity"
+            android:exported="false" />
+
+    </application>
+</manifest>
